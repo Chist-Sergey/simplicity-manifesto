@@ -1,54 +1,45 @@
-# The Simplicity Manifesto
+# Software Architecture for the Human Mind
 
-*Software architecture for the human mind*
+> attention is limited
 
----
+ context costs:
+    acquiring: time
+    maintaining: attention
+    switching: both
 
-Software is complex. Complexity does not have to mean difficulty.
+ every architectural decision determines how much of these resources someone else will have to spend
 
-Human attention is a limited resource, yet software development treats it as ubiquitous, inexpensive and readily available.
+ we should design software with respect for human cognitive resources that we have learned to afford with computational resources
 
-Acquiring context costs time  
-Maintaining context costs attention  
-Switching context costs both
+## one file per responsibility
 
-Every architectural decision determines how much of these resources someone else will have to spend.
+A file should represent one independently understandable responsibility
 
-We should design software with the same respect for human cognitive resources that we have learned to afford computational resources.
+Prefer reading more irrelevant files over reading more irrelevant lines
 
-Artificial intelligence may benefit from the same principles. Humans remain the primary audience.
-
----
-
-## 01 — One responsibility, one file
-
-A file should represent one independently understandable responsibility.
-
-Prefer reading more relevant files over reading more irrelevant lines.
-
-A file should change for one reason  
+A file should change for one reason
 A change should require understanding as few unrelated responsibilities as possible
 
-File length is a poor measure of complexity. A hundred lines expressing one coherent idea may be easier to understand than ten lines distributed across five abstractions.
+File length is a poor measure of complexity. A hundred lines expressing one coherent idea may be easier to understand than ten lines distributed across five abstractions
 
-Split when responsibilities diverge, not when line count exceeds a threshold.
+Split when responsibilities diverge, not when line count exceeds a threshold
 
 **Minimize required context, not file size.**
 
 ---
 
-## 02 — One concept, one folder
+## One concept, one folder
 
-Everything specific to a concept belongs within its boundary.
+Everything specific to a concept belongs within its boundary
 
-Implementation  
-Requirements  
-Documentation  
-Interfaces  
-Integration  
+Implementation
+Requirements
+Documentation
+Interfaces
+Integration
 Tests
 
-Organize by what things represent before organizing by what things are.
+Organize by what things represent before organizing by what things are
 
 ### Conventional organization
 
@@ -65,11 +56,11 @@ Organize by what things represent before organizing by what things are.
     └── payment
 ```
 
-Physical separation creates an appearance of independence.
+Physical separation creates an appearance of independence
 
-These artifacts remain logically coupled through the concept they describe, implement or verify.
+These artifacts remain logically coupled through the concept they describe, implement or verify
 
-Their separation introduces an additional responsibility for the developer: reconstructing the concept from its scattered parts.
+Their separation introduces an additional responsibility for the developer: reconstructing the concept from its scattered parts
 
 ### Concept-based organization
 
@@ -92,19 +83,19 @@ payment
     └── usage
 ```
 
-The concept becomes a destination rather than a search query.
+The concept becomes a destination rather than a search query
 
-Everything necessary to understand it has a predictable location. Everything unrelated to it can remain outside the developer's immediate attention.
+Everything necessary to understand it has a predictable location. Everything unrelated to it can remain outside the developer's immediate attention
 
 **Keep things that change together close together. Keep things that change independently independent.**
 
 ---
 
-## 03 — Branches and leaves
+## Branches and leaves
 
-A directory contains either directories or files, never both.
+A directory contains either directories or files, never both
 
-Branches classify  
+Branches classify
 Leaves contain artifacts
 
 ```text
@@ -121,35 +112,35 @@ payment
         └── confirmation
 ```
 
-At every level, the developer makes one kind of decision.
+At every level, the developer makes one kind of decision
 
-Select a category or select an artifact.
+Select a category or select an artifact
 
-A consistent structure allows developers to form expectations about locations they have never visited.
+A consistent structure allows developers to form expectations about locations they have never visited
 
-Predictability reduces the need to memorize exceptions.
+Predictability reduces the need to memorize exceptions
 
-Additional depth is a cost. A classification that provides no useful distinction does not justify another directory.
+Additional depth is a cost. A classification that provides no useful distinction does not justify another directory
 
 **Make structure predictable before its contents are known.**
 
 ---
 
-## 04 — Structure is language
+## Structure is language
 
-A path is more than an address.
+A path is more than an address
 
 ```text
 payment/refund/eligibility/verification
 ```
 
-It expresses a sequence of increasingly specific concepts.
+It expresses a sequence of increasingly specific concepts
 
 ```text
 payment.refund.eligibility.verification
 ```
 
-Each segment establishes the context in which the next segment acquires meaning.
+Each segment establishes the context in which the next segment acquires meaning
 
 ```text
 payment
@@ -158,20 +149,20 @@ payment
             verification
 ```
 
-What domain are we in?  
-Which operation concerns us?  
-Which aspect of that operation?  
+What domain are we in?
+Which operation concerns us?
+Which aspect of that operation?
 What responsibility are we looking for?
 
-A well-constructed path answers these questions without opening a file.
+A well-constructed path answers these questions without opening a file
 
-Names provide vocabulary  
-Hierarchy provides context  
+Names provide vocabulary
+Hierarchy provides context
 Conventions provide grammar
 
-A developer should be able to infer an unfamiliar location from familiar patterns.
+A developer should be able to infer an unfamiliar location from familiar patterns
 
-Avoid names that communicate little beyond the existence of their contents.
+Avoid names that communicate little beyond the existence of their contents
 
 ```text
 common
@@ -182,19 +173,19 @@ other
 stuff
 ```
 
-Prefer names that explain why something exists and where it belongs.
+Prefer names that explain why something exists and where it belongs
 
 **Let the structure of software express the structure of thought behind it.**
 
 ---
 
-## 05 — Containment is not dependency
+## Containment is not dependency
 
-A directory tree represents ownership.
+A directory tree represents ownership
 
-A dependency graph represents relationships.
+A dependency graph represents relationships
 
-Do not force one to represent the other.
+Do not force one to represent the other
 
 ```text
 payment
@@ -203,33 +194,33 @@ payment
 └── test
 ```
 
-Implementation depends on contract  
-Tests depend on contract  
+Implementation depends on contract
+Tests depend on contract
 Behavioral tests exercise implementation through contract
 
-Neither tests nor implementation need to contain the other.
+Neither tests nor implementation need to contain the other
 
-A hierarchy cannot faithfully represent every dependency relationship without duplication, indirection or loss of information.
+A hierarchy cannot faithfully represent every dependency relationship without duplication, indirection or loss of information
 
-Shared responsibilities belong under their smallest meaningful common owner.
+Shared responsibilities belong under their smallest meaningful common owner
 
-Dependencies should remain explicit regardless of physical proximity.
+Dependencies should remain explicit regardless of physical proximity
 
 **Use hierarchy to communicate belonging. Use contracts to communicate dependency.**
 
 ---
 
-## 06 — Local complexity, explicit boundaries
+## Local complexity, explicit boundaries
 
-Complexity cannot always be eliminated.
+Complexity cannot always be eliminated
 
-Its reach can be limited.
+Its reach can be limited
 
-An internally complex component can remain externally simple when its contract communicates everything necessary to use it correctly.
+An internally complex component can remain externally simple when its contract communicates everything necessary to use it correctly
 
-A developer working outside a component should not need to understand its implementation.
+A developer working outside a component should not need to understand its implementation
 
-A developer working inside a component should not need to understand the entire system.
+A developer working inside a component should not need to understand the entire system
 
 ```text
 payment
@@ -239,23 +230,23 @@ payment
 └── reconciliation
 ```
 
-Dividing a Big Ball of Mud into smaller components does not necessarily improve architecture.
+Dividing a Big Ball of Mud into smaller components does not necessarily improve architecture
 
-Unrestricted dependencies produce smaller balls of mud connected into a larger one.
+Unrestricted dependencies produce smaller balls of mud connected into a larger one
 
-Boundaries must constrain what crosses them.
+Boundaries must constrain what crosses them
 
-A boundary without enforcement is a convention.
+A boundary without enforcement is a convention
 
 **Complexity should remain the responsibility of the component that owns it.**
 
 ---
 
-## 07 — Context locality
+## Context locality
 
-Information required to perform a task should be concentrated within a predictable boundary.
+Information required to perform a task should be concentrated within a predictable boundary
 
-Consider a change to refund eligibility.
+Consider a change to refund eligibility
 
 ### Distributed context
 
@@ -288,75 +279,75 @@ payment
         └── doc
 ```
 
-The developer should spend time understanding refund eligibility, not discovering where the organization decided to store information about it.
+The developer should spend time understanding refund eligibility, not discovering where the organization decided to store information about it
 
-Proximity alone is insufficient.
+Proximity alone is insufficient
 
-Putting everything in one directory eliminates distance while destroying meaningful distinctions.
+Putting everything in one directory eliminates distance while destroying meaningful distinctions
 
-Context locality requires both proximity and relevance.
+Context locality requires both proximity and relevance
 
 **Bring necessary information closer. Keep unnecessary information out of sight.**
 
 ---
 
-## 08 — Progressive disclosure
+## Progressive disclosure
 
-Information overflow is an insidious source of difficulty.
+Information overflow is an insidious source of difficulty
 
-Every irrelevant detail competes for the same cognitive resources as a relevant one.
+Every irrelevant detail competes for the same cognitive resources as a relevant one
 
-Expose information in the order it becomes necessary.
+Expose information in the order it becomes necessary
 
-Intent before mechanism  
-Contract before implementation  
-Usage before internals  
-Local relationships before global relationships  
+Intent before mechanism
+Contract before implementation
+Usage before internals
+Local relationships before global relationships
 General behavior before exceptions
 
-A developer should be able to use a component without understanding its implementation.
+A developer should be able to use a component without understanding its implementation
 
-Understand its implementation without understanding its history.
+Understand its implementation without understanding its history
 
-Investigate its history without navigating unrelated decisions.
+Investigate its history without navigating unrelated decisions
 
-Additional information should remain accessible without becoming mandatory.
+Additional information should remain accessible without becoming mandatory
 
 **Make knowledge available without making it a prerequisite.**
 
 ---
 
-## 09 — Self-correcting navigation
+## Self-correcting navigation
 
-Imagine a developer entirely unfamiliar with the system.
+Imagine a developer entirely unfamiliar with the system
 
-No onboarding  
-No prior architectural knowledge  
-No knowledge of historical decisions  
+No onboarding
+No prior architectural knowledge
+No knowledge of historical decisions
 No colleague available to explain where things belong
 
-Give them a single task.
+Give them a single task
 
-Connect two dots.
+Connect two dots
 
 The structure of the system should help them determine:
 
-Where to begin  
-What to read  
-What to change  
-What must remain unchanged  
-How to verify the result  
+Where to begin
+What to read
+What to change
+What must remain unchanged
+How to verify the result
 When the task is complete
 
-Every navigation decision should reduce uncertainty.
+Every navigation decision should reduce uncertainty
 
-Every wrong decision should be inexpensive to recognize and reverse.
+Every wrong decision should be inexpensive to recognize and reverse
 
-A developer looking in the wrong place should find enough information to understand why it is wrong.
+A developer looking in the wrong place should find enough information to understand why it is wrong
 
-A developer looking in the right place should find enough information to proceed.
+A developer looking in the right place should find enough information to proceed
 
-The system should reward correct assumptions and expose incorrect ones early.
+The system should reward correct assumptions and expose incorrect ones early
 
 **Understanding the entire system should never be the admission price for a local change.**
 
@@ -364,17 +355,17 @@ The system should reward correct assumptions and expose incorrect ones early.
 
 ## 10 — Decomposition has a cost
 
-Every abstraction introduces another concept.
+Every abstraction introduces another concept
 
-Every file introduces another navigation step.
+Every file introduces another navigation step
 
-Every directory introduces another classification decision.
+Every directory introduces another classification decision
 
-Every interface introduces another contract.
+Every interface introduces another contract
 
-Every dependency introduces another assumption.
+Every dependency introduces another assumption
 
-Decomposition is not free.
+Decomposition is not free
 
 ```text
 payment
@@ -387,13 +378,13 @@ payment
                         └── eligibility
 ```
 
-A perfectly classified artifact can still be difficult to find.
+A perfectly classified artifact can still be difficult to find
 
-Excessive decomposition replaces the difficulty of understanding a responsibility with the difficulty of reconstructing it.
+Excessive decomposition replaces the difficulty of understanding a responsibility with the difficulty of reconstructing it
 
-Introduce a boundary when it reduces the total cost of understanding and changing the system.
+Introduce a boundary when it reduces the total cost of understanding and changing the system
 
-Remove a boundary when understanding it costs more than understanding what it separates.
+Remove a boundary when understanding it costs more than understanding what it separates
 
 **Stop decomposing when decomposition increases required context.**
 
@@ -401,27 +392,27 @@ Remove a boundary when understanding it costs more than understanding what it se
 
 ## 11 — Optimize for change
 
-Software exists in time.
+Software exists in time
 
-Its architecture must accommodate not only what the system is, but what people will need to do with it.
+Its architecture must accommodate not only what the system is, but what people will need to do with it
 
-A dependency is a relationship through which change may propagate.
+A dependency is a relationship through which change may propagate
 
-The cost of a change extends beyond the lines modified.
+The cost of a change extends beyond the lines modified
 
-It includes discovering affected components, understanding their assumptions, preserving their guarantees and verifying their behavior.
+It includes discovering affected components, understanding their assumptions, preserving their guarantees and verifying their behavior
 
-A small change can require extensive knowledge.
+A small change can require extensive knowledge
 
-A large change can remain entirely local.
+A large change can remain entirely local
 
-The number of modified lines tells us little about the intellectual cost of either.
+The number of modified lines tells us little about the intellectual cost of either
 
-Design around the changes the system is expected to undergo.
+Design around the changes the system is expected to undergo
 
-Responsibilities that frequently change together may belong together.
+Responsibilities that frequently change together may belong together
 
-Responsibilities that evolve independently should be able to do so without coordination.
+Responsibilities that evolve independently should be able to do so without coordination
 
 **Minimize the reach of change, not merely its size.**
 
@@ -429,13 +420,13 @@ Responsibilities that evolve independently should be able to do so without coord
 
 ## 12 — Measure simplicity through human tasks
 
-Simplicity is not the absence of structure.
+Simplicity is not the absence of structure
 
-It is not the absence of abstraction, dependencies, directories or files.
+It is not the absence of abstraction, dependencies, directories or files
 
-It is not achieved by minimizing any of them independently.
+It is not achieved by minimizing any of them independently
 
-Consider instead the developer performing a task.
+Consider instead the developer performing a task
 
 How much must they know before beginning?
 
@@ -451,7 +442,7 @@ How quickly can they recognize and correct it?
 
 How confidently can they determine that the task is complete?
 
-An architecture that improves these conditions serves its purpose regardless of its internal sophistication.
+An architecture that improves these conditions serves its purpose regardless of its internal sophistication
 
 **The unit of architectural optimization is neither the file, the module nor the dependency. It is the human task.**
 
@@ -459,14 +450,14 @@ An architecture that improves these conditions serves its purpose regardless of 
 
 # The principle of simplicity
 
-We do not expect a computer to load its entire persistent storage into working memory to perform a single operation.
+We do not expect a computer to load its entire persistent storage into working memory to perform a single operation
 
-We should not expect a human to do the intellectual equivalent.
+We should not expect a human to do the intellectual equivalent
 
-A system may contain millions of lines, thousands of components and decades of accumulated decisions.
+A system may contain millions of lines, thousands of components and decades of accumulated decisions
 
-A developer performing a local task should be able to remain unaware of most of them.
+A developer performing a local task should be able to remain unaware of most of them
 
-The complexity of the whole need not become the burden of the individual.
+The complexity of the whole need not become the burden of the individual
 
 **A simple architecture minimizes the amount of system knowledge required to perform a task correctly.**
